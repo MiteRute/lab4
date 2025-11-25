@@ -14,6 +14,8 @@ body {
     font-family: "Helvetica Neue", Arial, sans-serif;
     color: #ffffff;
     background: #202020;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 
 
@@ -99,9 +101,10 @@ main {
 
 .cards {
     display: flex;
+    display: flex;
     gap: 30px;
     justify-content: center;
-    margin-bottom: 30px;
+    align-items: stretch; /* все карточки по высоте тянутся под контент */
 }
 
 .card {
@@ -111,6 +114,8 @@ main {
     padding: 30px 30px 24px;
     text-align: left;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column; /* текст сверху, кнопка снизу */
 }
 
 .card-icon {
@@ -119,10 +124,10 @@ main {
     margin-bottom: 20px;
 }
 
-.card-title {
-    font-size: 18px;
-    letter-spacing: 1px;
-    margin: 0 0 12px;
+.card-title,
+.card-text {
+    overflow-wrap: break-word;   /* современный вариант */
+    word-wrap: break-word;       /* для старых браузеров */
 }
 
 .card-text {
@@ -145,6 +150,17 @@ main {
 .card-button:hover {
     background: #c72f4b;
 }
+
+p,
+h1, h2, h3, h4, h5, h6,
+a,
+button,
+.card-title,
+.card-text {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
 
 .hero-credit {
     font-size: 12px;
